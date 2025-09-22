@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!-- Chosen Palette: Professional Teal & Educational Blue -->
+<!-- Application Structure Plan: This final version enhances the Concurrent Training Simulator by adding actionable, practical training suggestions for each strategy. This transforms the simulator from a purely theoretical tool into a prescriptive one, directly answering "what should I do?". -->
+<!-- Visualization & Content Choices: The core change is adding a "suggestion" field to the concurrent training data and displaying it. Report Info -> Goal -> Viz/Presentation Method -> Interaction -> Justification. 1. Concurrent Training Prescription -> Instruct/Prescribe -> A new, dynamic text block with specific workout examples -> Click to reveal -> This is the final layer of practical detail. It closes the loop by not just identifying the best strategy but also providing a concrete example of how to implement it, making the tool maximally useful for a professional. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Prescrição com Sugestões de Treino Concorrente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .active-strategy { background-color: #0d9488; color: #ffffff; border-color: #0d9488; }
+        .modal { transition: opacity 0.3s ease; }
+        .schedule-day, .daily-routine-btn { transition: all 0.2s ease-in-out; }
+        .active-day { transform: translateY(-4px) scale(1.05); box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); background-color: #ccfbf1; border-color: #0d9488; }
+        .strategy-btn { transition: all 0.2s ease-in-out; }
+        .interference-bar { transition: width 0.5s ease-out; }
+        .cadence-tag { background-color: #e0f2f1; color: #0f766e; font-size: 0.75rem; font-weight: 600; padding: 2px 6px; border-radius: 4px; margin-left: 8px; vertical-align: middle; }
+        .info-icon { cursor: pointer; color: #0ea5e9; font-size: 1.1rem; margin-right: 8px; vertical-align: middle; transition: transform 0.2s; font-style: normal; font-weight: bold; }
+        .info-icon:hover { transform: scale(1.2); }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-6xl">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-teal-800 mb-2">Painel de Prescrição Final</h1>
+            <p class="text-lg text-gray-600">Periodização, RIR, Cadência e Guia de Execução de Exercícios.</p>
+        </header>
+
+        <main>
+            <section id="context" class="mb-12 bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                <h2 class="text-2xl font-bold text-teal-700 mb-6 text-center">Para Quem é Este Plano e Quais São os Objetivos?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="bg-teal-50 p-4 rounded-lg"><span class="text-4xl">👩‍⚕️</span><h3 class="font-bold text-lg mt-2 mb-1 text-gray-800">SOP e Metformina</h3><p class="text-gray-600 text-sm">O treino é projetado para atuar em sinergia com a metformina, maximizando a sensibilidade à insulina através do aumento da massa muscular e do alto gasto energético.</p></div>
+                    <div class="bg-teal-50 p-4 rounded-lg"><span class="text-4xl">🎯</span><h3 class="font-bold text-lg mt-2 mb-1 text-gray-800">Emagrecimento e Gordura Abdominal</h3><p class="text-gray-600 text-sm">A combinação de treinos de alta intensidade e rotinas de core visa elevar o gasto calórico total e fortalecer a região abdominal, promovendo o emagrecimento sistêmico.</p></div>
+                    <div class="bg-teal-50 p-4 rounded-lg"><span class="text-4xl">🍑</span><h3 class="font-bold text-lg mt-2 mb-1 text-gray-800">Hipertrofia Específica de Glúteos</h3><p class="text-gray-600 text-sm">O plano foi refinado para focar na projeção do glúteo máximo e no fortalecimento do glúteo médio, visando um formato mais arredondado e denso.</p></div>
+                </div>
+            </section>
+
+             <section id="glute-strategy" class="mb-12 bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                <h2 class="text-2xl font-bold text-teal-700 mb-6 text-center">Estratégia para Glúteos: Atacando de Todos os Ângulos</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-sky-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-lg text-sky-800">1. Foco no Glúteo Máximo (Projeção e "Pico")</h3>
+                        <p class="text-gray-600 text-sm">Este é o maior e mais forte músculo, responsável pelo volume e pela aparência de "glúteo empinado". Vamos trabalhá-lo com:<ul class="list-disc list-inside text-sm mt-2"><li><strong>Exercícios em Posição Alongada:</strong> Stiff, Agachamento Búlgaro.</li><li><strong>Exercícios em Posição Encurtada:</strong> Elevação Pélvica, Coice na polia.</li></ul></p>
+                    </div>
+                    <div class="bg-sky-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-lg text-sky-800">2. Foco no Glúteo Médio/Mínimo (Redução de "Hip Dips")</h3>
+                        <p class="text-gray-600 text-sm">Esses músculos ficam na parte superior e lateral do glúteo. Fortalecê-los cria uma "prateleira" superior e preenche a depressão trocantérica. O foco será em:<ul class="list-disc list-inside text-sm mt-2"><li><strong>Exercícios de Abdução:</strong> Cadeira abdutora, Abdução de quadril na polia.</li></ul></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="microcycle-model" class="mb-12">
+                <h2 class="text-2xl font-bold text-teal-700 mb-6 text-center">Plano de Treino Semanal Interativo</h2>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                    <div class="mb-6 border-b-2 pb-6">
+                        <div id="daily-routine-btn" class="daily-routine-btn w-full p-3 border-2 border-sky-500 bg-sky-50 text-sky-800 rounded-lg cursor-pointer hover:bg-sky-100 text-center">
+                            <p class="font-bold">⭐ Rotina Diária (Mobilidade & Core)</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 text-center mb-6">
+                        <div id="day-1" class="schedule-day p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:bg-teal-50"><p class="font-bold text-gray-500">Dia 1</p><p class="font-semibold text-teal-700 mt-1">MMII - Força</p></div>
+                        <div id="day-2" class="schedule-day p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:bg-teal-50"><p class="font-bold text-gray-500">Dia 2</p><p class="font-semibold text-teal-600 mt-1">MMSS - RML</p></div>
+                        <div id="day-3" class="schedule-day p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:bg-teal-50"><p class="font-bold text-gray-500">Dia 3</p><p class="font-semibold text-teal-600 mt-1">MMII - RML</p></div>
+                        <div id="day-4" class="schedule-day p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:bg-teal-50"><p class="font-bold text-gray-500">Dia 4</p><p class="font-semibold text-teal-700 mt-1">MMSS + HIIT</p></div>
+                        <div id="day-5" class="schedule-day p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:bg-teal-50"><p class="font-bold text-gray-500">Dia 5</p><p class="font-semibold text-teal-600 mt-1">MMII - Hipertrofia</p></div>
+                    </div>
+                    <div id="workout-display" class="bg-teal-50/50 border border-teal-200 rounded-lg p-6 min-h-[200px] transition-opacity duration-300"><p class="text-center text-gray-500">Clique em um dia acima (ou na rotina diária) para ver os detalhes do treino.</p></div>
+                </div>
+            </section>
+
+             <section id="advanced-concepts" class="mb-12 bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                 <h2 class="text-2xl font-bold text-teal-700 mb-4 text-center">Conceitos Avançados Aplicados</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div><h3 class="font-semibold text-lg text-gray-800">📈 Periodização Ondulatória (DUP)</h3><p class="text-gray-600 text-sm">Alternamos o foco do estímulo (<strong>Força</strong>, <strong>RML</strong>, <strong>Hipertrofia</strong>) dentro da semana para gerar uma adaptação superior e quebrar platôs.</p></div>
+                    <div><h3 class="font-semibold text-lg text-gray-800">🔥 Intensidade (RIR)</h3><p class="text-gray-600 text-sm">A intensidade é controlada por <strong>RIR (Repetições na Reserva)</strong> para uma prescrição precisa e segura.<button id="openRirModal" class="ml-1 text-sm text-sky-600 font-semibold hover:underline">(O que é?)</button></p></div>
+                    <div><h3 class="font-semibold text-lg text-gray-800">⏱️ Cadência (Tempo)</h3><p class="text-gray-600 text-sm">Controlamos a velocidade de cada repetição. A notação é <strong>(Excêntrica - Pausa - Concêntrica - Pausa)</strong> em segundos. 'X' significa explosivo.</p></div>
+                </div>
+            </section>
+            
+            <section id="concurrent-training">
+                <h2 class="text-2xl font-bold text-teal-700 mb-6 text-center">Simulador de Estratégias de Treino Concorrente</h2>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200"><p class="text-center text-gray-600 mb-6">Como organizar o treino aeróbio para minimizar a interferência com a hipertrofia? Clique nas estratégias para comparar.</p><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6"><button class="strategy-btn p-3 border-2 rounded-lg" data-strategy="aerobic_after">Aeróbio Pós-Força</button><button class="strategy-btn p-3 border-2 rounded-lg" data-strategy="aerobic_before">Aeróbio Pré-Força</button><button class="strategy-btn p-3 border-2 rounded-lg" data-strategy="separate_sessions">Sessões Separadas</button><button class="strategy-btn p-3 border-2 rounded-lg" data-strategy="different_days">Dias Diferentes</button></div>
+                    <div id="strategy-display" class="bg-sky-50/50 border border-sky-200 rounded-lg p-6">
+                        <h3 id="strategy-title" class="text-xl font-bold text-sky-800 mb-2">Selecione uma estratégia</h3>
+                        <p id="strategy-description" class="text-gray-700 mb-4">A organização do treino é crucial para otimizar os resultados.</p>
+                        <div>
+                            <span class="font-semibold text-gray-700">Potencial de Interferência:</span>
+                            <span id="interference-level" class="font-bold">N/A</span>
+                            <div class="w-full bg-gray-200 rounded-full h-4 mt-1">
+                                <div id="interference-bar" class="h-4 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div id="strategy-suggestion" class="mt-4"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 py-4"><p class="text-sm text-gray-500">&copy; 2025 - Painel de Prescrição de Treino. Ferramenta para uso profissional.</p></footer>
+    </div>
+    
+    <div id="rirModal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden opacity-0"><div class="bg-gray-50 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-6 md:p-8 transform scale-95 transition-transform duration-300"><div class="flex justify-between items-center mb-6"><h2 class="text-2xl md:text-3xl font-bold text-sky-800">Guia Interativo: Entendendo o RIR</h2><button id="closeRirModal" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button></div><div id="rir-modal-content"></div></div></div>
+    <div id="executionModal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden opacity-0"><div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 text-center transform scale-95 transition-transform duration-300"><h3 id="execution-title" class="text-2xl font-bold text-teal-800 mb-4">Guia de Execução</h3><div class="flex justify-center gap-4 mb-4"><div id="start-pos"></div><div id="end-pos"></div></div><div id="execution-cues" class="text-left"></div><button id="closeExecutionModal" class="mt-6 bg-teal-600 text-white px-6 py-2 rounded-lg hover:bg-teal-700">Fechar</button></div></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const centralData = {
+        workouts: {
+            'daily-routine-btn': {
+                title: '⭐ Rotina Diária: Mobilidade & Core', isDaily: true,
+                parts: [
+                    {
+                        subtitle: 'Parte 1: Mobilidade (Pré-Treino - 5 a 10 min)',
+                        exercises: [
+                            { name: 'Gato-Camelo (Cat-Cow)', sets_reps: '1 x 10-15', cadence: '(Controlado)', cues: ['Sincronize o movimento com a respiração.', 'Arredonde e arqueie a coluna em toda a sua extensão.'] },
+                            { name: 'Rotação Torácica em 4 Apoios', sets_reps: '1 x 10-12 (cada)', cadence: '(Controlado)', cues: ['Mantenha o quadril estável.', 'Siga a mão com o olhar para maximizar a rotação.'] },
+                            { name: 'Círculos com o Quadril (4 Apoios)', sets_reps: '1 x 10 (cada lado/sentido)', cadence: '(Controlado)', cues: ['Faça o maior círculo possível com o joelho.', 'Evite movimentar a lombar.'] },
+                            { name: 'Mobilidade de Tornozelo (Ankle Rocks)', sets_reps: '1 x 10-15 (cada)', cadence: '(Controlado)', cues: ['Mantenha o calcanhar no chão.', 'Leve o joelho para a frente, passando a ponta do pé.'] }
+                        ],
+                        notes: 'Realize os movimentos de forma fluida e controlada, focando em aumentar a amplitude a cada repetição.'
+                    },
+                    {
+                        subtitle: 'Parte 2: Core (Pós-Treino ou em Casa - 3 a 4 Voltas)',
+                        exercises: [
+                            { name: 'Prancha Isométrica', sets_reps: '30-60 seg', cadence: '(Sustentar)', cues: ['Contraia o abdômen e os glúteos.', 'Mantenha o corpo como uma linha reta, sem elevar o quadril.'] },
+                            { name: 'Perdigueiro (Bird-Dog)', sets_reps: '12-15 (cada lado)', cadence: '(2-1-2-1)', cues: ['Mantenha o abdômen contraído para não arquear a lombar.', 'Estenda braço e perna opostos simultaneamente.'] },
+                            { name: 'Elevação de Pernas', sets_reps: '15-20 reps', cadence: '(2-0-1-0)', cues: ['Mantenha a lombar pressionada contra o chão.', 'Desça as pernas de forma controlada.'] },
+                            { name: 'Prancha Lateral', sets_reps: '20-40 seg (cada lado)', cadence: '(Sustentar)', cues: ['Mantenha o corpo alinhado, sem deixar o quadril cair.', 'Foque na contração do oblíquo (músculo lateral).'] }
+                        ],
+                        notes: 'Realize os exercícios em formato de circuito, com o mínimo de descanso entre eles.'
+                    }
+                ]
+            },
+            'day-1': { title: 'MMII - Força (Foco Glúteo Máximo)', exercises: [ { name: 'Elevação Pélvica com Barra', sets_reps: '4 x 6-8', cadence: '(2-1-X-1)', cues: ['Empurre o chão com os calcanhares.', 'Contraia o glúteo no topo do movimento.', 'Mantenha o queixo no peito.'] }, { name: 'Agachamento Sumô com Halter', sets_reps: '3 x 8-10', cadence: '(3-1-1-0)', cues: ['Mantenha o peito erguido.', 'Foque em "abrir" os joelhos para fora.', 'Desça até o quadril passar a linha dos joelhos.'] },{ name: 'Agachamento Búlgaro', sets_reps: '3 x 8-10 (cada)', cadence: '(3-0-1-0)', cues: ['Incline o tronco levemente à frente para maior ativação do glúteo.', 'Mantenha o joelho da frente alinhado com o pé.', 'Desça de forma controlada.'] }, { name: 'Leg Press 45° (Pés Altos)', sets_reps: '3 x 10-12', cadence: '(2-1-X-0)', cues: ['Posicione os pés na parte superior da plataforma.', 'Controle a descida (fase excêntrica).', 'Não deixe o quadril descolar do banco.'] } ], notes: 'Intervalo de 2-3 minutos. Foco em cargas altas com boa forma.' },
+            'day-2': { title: 'MMSS - Foco em RML (RIR 1-2)', exercises: [ { name: 'Puxada Alta (Pulley)', sets_reps: '3 x 15-20', cadence: '(2-0-1-1)', cues: ['Mantenha o peito estufado.', 'Puxe com as costas, não apenas com os braços.'] },{ name: 'Rosca Alternada com Halteres', sets_reps: '3 x 15-20 (cada)', cadence: '(2-0-1-0)', cues: ['Mantenha os cotovelos fixos ao lado do corpo.', 'Gire o punho durante a subida.'] },{ name: 'Supino Inclinado c/ Halteres', sets_reps: '3 x 15-20', cadence: '(2-0-1-0)', cues: ['Controle a descida do peso.', 'Não deixe os cotovelos abrirem demais.'] },{ name: 'Tríceps Pulley com Corda', sets_reps: '3 x 15-20', cadence: '(2-0-1-1)', cues: ['Afaste as mãos no final do movimento.', 'Mantenha os cotovelos colados ao corpo.'] },{ name: 'Elevação Lateral', sets_reps: '3 x 15-20', cadence: '(2-0-1-0)', cues: ['Eleve os halteres até a altura dos ombros.', 'Não use impulso (sem balançar o corpo).'] } ], notes: 'Intervalo de 45-60 segundos entre as séries para manter a intensidade metabólica.' },
+            'day-3': { title: 'MMII - RML (Foco Glúteo Médio e Máximo)', exercises: [ { name: 'Cadeira Abdutora', sets_reps: '4 x 20-25', cadence: '(2-0-1-1)', cues: ['Incline o tronco à frente.', 'Segure a contração por 1 segundo no final.', 'Controle a volta.'] }, { name: 'Leg Press Unilateral', sets_reps: '3 x 15-20 (cada)', cadence: '(2-0-1-0)', cues: ['Foco na amplitude do movimento.', 'Mantenha o quadril estável no banco.'] },{ name: 'Abdução de Quadril na Polia', sets_reps: '3 x 15-20 (cada)', cadence: '(2-0-1-0)', cues: ['Mantenha o tronco estável.', 'Concentre a força na lateral do glúteo.'] }, { name: 'Mesa Flexora', sets_reps: '3 x 15-20', cadence: '(2-0-1-1)', cues: ['Mantenha o quadril pressionado contra o banco.', 'Controle a fase excêntrica (a volta).'] },{ name: 'Elevação Pélvica Unilateral', sets_reps: '3 x 15-20 (cada)', cadence: '(2-0-1-1)', cues: ['Foco na contração máxima do glúteo de trabalho.', 'Não deixe o quadril rodar.'] } ], notes: 'Intervalo de 30-45 segundos. Foco na "queimação" e em sentir o músculo-alvo.' },
+            'day-4': { title: 'MMSS - Hipertrofia + HIIT', exercises: [ { name: 'Desenvolvimento com Halteres', sets_reps: '4 x 10-12', cadence: '(3-0-1-0)', cues: ['Não deixe os halteres se tocarem no topo.', 'Controle a descida até a linha das orelhas.'] },{ name: 'Remada Unilateral com Halter (Serrote)', sets_reps: '4 x 10-12 (cada)', cadence: '(2-0-1-1)', cues: ['Mantenha as costas paralelas ao chão.', 'Puxe o halter em direção ao quadril.'] },{ name: 'Crucifixo Inclinado com Halteres', sets_reps: '3 x 12-15', cadence: '(3-0-1-0)', cues: ['Mantenha uma leve flexão nos cotovelos.', 'Alongue bem o peitoral na descida.'] },{ name: 'Rosca Scott com Barra W', sets_reps: '3 x 12-15', cadence: '(3-0-1-0)', cues: ['Não descanse o braço no topo do movimento.', 'Controle a descida completamente.'] },{ name: 'Tríceps Francês com Halter', sets_reps: '3 x 12-15', cadence: '(3-0-1-0)', cues: ['Mantenha os cotovelos apontados para o teto.', 'Alongue bem o tríceps na descida.'] } ], notes: 'Após a musculação: HIIT (Air Bike) - 10 rounds de 20s esforço / 40s descanso.' },
+            'day-5': { title: 'MMII - Hipertrofia (Foco Glúteo Geral)', exercises: [ { name: 'Stiff Romeno', sets_reps: '4 x 10-12', cadence: '(3-1-1-0)', cues: ['Mantenha a curvatura natural da lombar.', 'Desça alongando ao máximo os posteriores e glúteos.', 'Suba contraindo o glúteo.'] }, { name: 'Agachamento Hack', sets_reps: '4 x 10-12', cadence: '(3-0-1-0)', cues: ['Posicione os pés de forma a sentir conforto nos joelhos.', 'Desça o máximo possível com boa forma.'] }, { name: 'Levantamento Terra Sumô', sets_reps: '3 x 10-12', cadence: '(2-1-X-0)', cues: ['Mantenha as costas retas e o peito aberto.', 'Empurre o chão com os pés para subir.'] },{ name: 'Coice na Polia', sets_reps: '3 x 12-15 (cada)', cadence: '(3-0-1-1)', cues: ['Evite balançar o tronco.', 'Concentre em "espremer" o glúteo no final.'] },{ name: 'Cadeira Abdutora', sets_reps: '3 x 15-20 + Drop Set', cadence: '(2-0-1-1)', cues: ['Incline o tronco à frente.', 'Segure a contração no final.'] } ], notes: 'Intervalo de 60-90 segundos. Foco em estresse metabólico e conexão mente-músculo.' }
+        },
+        rirModalContent: `<div id="simulator" class="mb-12 bg-white p-6 rounded-xl shadow-lg border border-gray-200"><h3 class="text-2xl font-bold text-sky-700 mb-2 text-center">Simulador Interativo de RIR</h3><p class="text-center text-gray-600 mb-6">Arraste o controle para ver como o esforço muda. Imagine uma série com um peso que você consegue fazer no máximo 10 repetições.</p><div class="flex justify-center items-center mb-4"><span class="text-lg font-medium text-gray-500">Esforço Leve</span><input id="rirSlider" type="range" min="0" max="4" value="2" step="1" class="w-full max-w-sm mx-4 slider-thumb accent-sky-600"><span class="text-lg font-medium text-gray-500">Esforço Máximo</span></div><div id="rirDisplay" class="text-center mb-6 min-h-[100px]"><h4 class="text-5xl font-bold text-sky-600" id="rirValue">RIR 2</h4><p class="font-medium text-gray-700 mt-2" id="rirDescription">Descrição do esforço</p></div><div class="w-full bg-gray-200 rounded-lg p-2"><div class="flex space-x-1" id="repContainer"></div></div><div class="text-center mt-2 text-sm text-gray-500"><span id="repsDone">X</span> repetições feitas / <span id="repsTotal">10</span> repetições máximas possíveis</div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-8"><div><h3 class="text-2xl font-bold text-sky-700 mb-4 text-center">Por que usar RIR?</h3><div class="space-y-4"><div class="bg-white p-4 rounded-lg shadow-md border border-gray-200 flex items-start space-x-4"><span class="text-3xl mt-1">🎯</span><div><h4 class="font-bold text-lg text-gray-800">Precisão</h4><p class="text-gray-600 text-sm">Permite quantificar o esforço, ajustando o treino de forma mais inteligente.</p></div></div><div class="bg-white p-4 rounded-lg shadow-md border border-gray-200 flex items-start space-x-4"><span class="text-3xl mt-1">🛡️</span><div><h4 class="font-bold text-lg text-gray-800">Segurança</h4><p class="text-gray-600 text-sm">Reduz o risco de lesões e overtraining.</p></div></div><div class="bg-white p-4 rounded-lg shadow-md border border-gray-200 flex items-start space-x-4"><span class="text-3xl mt-1">📈</span><div><h4 class="font-bold text-lg text-gray-800">Progressão</h4><p class="text-gray-600 text-sm">Facilita a sobrecarga progressiva.</p></div></div></div></div><div><h3 class="text-2xl font-bold text-sky-700 mb-4 text-center">Aplicação Prática</h3><div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-x-auto"><table class="w-full text-left"><thead><tr class="border-b-2 border-gray-200 bg-gray-50"><th class="p-3 font-semibold text-gray-700">RIR</th><th class="p-3 font-semibold text-gray-700">Objetivo</th></tr></thead><tbody><tr class="border-b border-gray-100"><td class="p-3 font-bold text-sky-600">3-4</td><td class="p-3 text-sm">Aquecimento, deload</td></tr><tr class="border-b border-gray-100"><td class="p-3 font-bold text-sky-600">1-2</td><td class="p-3 text-sm">Hipertrofia</td></tr><tr><td class="p-3 font-bold text-red-600">0</td><td class="p-3 text-sm">Força máxima, falha</td></tr></tbody></table></div></div></div>`,
+        concurrentStrategies: { 
+            aerobic_after: { title: 'Aeróbio Pós-Força', description: 'Realizar o treino de força primeiro garante que os estoques de glicogênio e a capacidade neural estejam no máximo para a hipertrofia. O aeróbio subsequente não prejudica significativamente a sinalização anabólica.', interference: { level: 'Baixo', width: '25%', color: 'bg-green-500' }, suggestion: '<strong>Sugestão Prática:</strong> 20-30 min de cardio de baixa a moderada intensidade (LISS). Ex: Caminhada inclinada na esteira ou elíptico, mantendo a FC na Zona 2 (60-70% da FC Máx).' }, 
+            aerobic_before: { title: 'Aeróbio Pré-Força', description: 'Opção menos recomendada. O aeróbio prévio depara o glicogênio e gera fadiga, reduzindo a sua capacidade de levantar cargas pesadas, o que diminui o estímulo de <strong>tensão mecânica</strong>.', interference: { level: 'Alto', width: '85%', color: 'bg-red-600' }, suggestion: '<strong>Sugestão Prática:</strong> Se inevitável, limitar a 5-10 min de atividade de baixíssima intensidade, apenas para aquecimento geral. Ex: Bicicleta ergométrica leve. <strong>Não é recomendado para hipertrofia.</strong>' }, 
+            separate_sessions: { title: 'Sessões Separadas', description: 'Estratégia excelente. Realizar o treino de força pela manhã e o aeróbio à tarde (6-8h de intervalo) permite que a sinalização mTOR atue sem competição.', interference: { level: 'Mínimo', width: '10%', color: 'bg-sky-500' }, suggestion: '<strong>Sugestão Prática:</strong> 30-45 min de cardio moderado (Zona 2-3) ou uma sessão curta de HIIT (10-15 min). A separação permite uma recuperação neuromuscular e molecular adequada.' }, 
+            different_days: { title: 'Dias Diferentes', description: 'A estratégia ideal para maximizar a recuperação e a adaptação a cada estímulo, eliminando completamente o efeito de interferência molecular agudo.', interference: { level: 'Nulo', width: '0%', color: 'bg-sky-600' }, suggestion: '<strong>Sugestão Prática:</strong> Qualquer modalidade e intensidade é válida. Ideal para sessões de HIIT mais longas (20-25 min) ou treinos de LISS de maior duração (45-60 min) para maximizar o gasto calórico semanal.' } 
+        }
+    };
+
+    const { workouts, rirModalContent, concurrentStrategies } = centralData;
+
+    const workoutDisplay = document.getElementById('workout-display');
+    const allScheduleBtns = document.querySelectorAll('.schedule-day, .daily-routine-btn');
+
+    allScheduleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            allScheduleBtns.forEach(b => b.classList.remove('active-day'));
+            btn.classList.add('active-day');
+            
+            const workoutData = workouts[btn.id];
+            if (workoutData) {
+                let html = `<h4 class="text-xl font-bold text-teal-800 mb-4">${workoutData.title}</h4>`;
+                
+                if (workoutData.isDaily) {
+                    workoutData.parts.forEach(part => {
+                        html += `<h5 class="text-lg font-semibold text-teal-700 mt-4 mb-2">${part.subtitle}</h5>`;
+                        html += '<ul class="space-y-3 text-gray-700">';
+                        part.exercises.forEach((ex, index) => {
+                            html += `<li class="flex items-center"><i class="info-icon" data-day="${btn.id}" data-part="${part.subtitle}" data-index="${index}">ⓘ</i><div><strong>${ex.name}:</strong> ${ex.sets_reps} <span class="cadence-tag">Cadência: ${ex.cadence}</span></div></li>`;
+                        });
+                        html += `</ul>`;
+                        if (part.notes) html += `<p class="text-sm text-gray-600 mt-4"><em><strong>Observação:</strong> ${part.notes}</em></p>`;
+                    });
+                } else {
+                    html += '<ul class="space-y-3 text-gray-700">';
+                    workoutData.exercises.forEach((ex, index) => {
+                        html += `<li class="flex items-center"><i class="info-icon" data-day="${btn.id}" data-index="${index}">ⓘ</i><div><strong>${ex.name}:</strong> ${ex.sets_reps} <span class="cadence-tag">Cadência: ${ex.cadence}</span></div></li>`;
+                    });
+                    html += `</ul>`;
+                    if (workoutData.notes) html += `<p class="text-sm text-gray-600 mt-4"><em><strong>Observação:</strong> ${workoutData.notes}</em></p>`;
+                }
+                workoutDisplay.innerHTML = html;
+            }
+        });
+    });
+
+    const executionModal = document.getElementById('executionModal');
+    const executionTitle = document.getElementById('execution-title');
+    const startPos = document.getElementById('start-pos');
+    const endPos = document.getElementById('end-pos');
+    const executionCues = document.getElementById('execution-cues');
+    const closeExecutionModalBtn = document.getElementById('closeExecutionModal');
+    
+    workoutDisplay.addEventListener('click', (e) => {
+        if (e.target && e.target.classList.contains('info-icon')) {
+            const dayId = e.target.dataset.day;
+            const exIndex = parseInt(e.target.dataset.index);
+            const partSubtitle = e.target.dataset.part;
+            
+            let exercise;
+            if (partSubtitle) {
+                const part = workouts[dayId].parts.find(p => p.subtitle === partSubtitle);
+                exercise = part.exercises[exIndex];
+            } else {
+                exercise = workouts[dayId].exercises[exIndex];
+            }
+            
+            executionTitle.textContent = exercise.name;
+            startPos.innerHTML = `<img src="https://placehold.co/200x200/e0f2f1/0f766e?text=${encodeURIComponent(exercise.name + '\\n(Início)')}" alt="Posição inicial de ${exercise.name}" class="rounded-lg"><p class="text-sm font-semibold mt-1">Início</p>`;
+            endPos.innerHTML = `<img src="https://placehold.co/200x200/d1fae5/065f46?text=${encodeURIComponent(exercise.name + '\\n(Fim)')}" alt="Posição final de ${exercise.name}" class="rounded-lg"><p class="text-sm font-semibold mt-1">Fim / Contração</p>`;
+            
+            let cuesHtml = '<h4 class="font-bold text-gray-800 mb-2">Pontos-Chave:</h4><ul class="list-disc list-inside space-y-1 text-gray-600">';
+            exercise.cues.forEach(cue => { cuesHtml += `<li>${cue}</li>`; });
+            cuesHtml += '</ul>';
+            executionCues.innerHTML = cuesHtml;
+
+            executionModal.classList.remove('hidden');
+            setTimeout(() => { executionModal.classList.remove('opacity-0'); executionModal.querySelector('div').classList.remove('scale-95'); }, 10);
+        }
+    });
+    
+    function closeExecModal() { executionModal.classList.add('opacity-0'); executionModal.querySelector('div').classList.add('scale-95'); setTimeout(() => executionModal.classList.add('hidden'), 300); }
+    closeExecutionModalBtn.addEventListener('click', closeExecModal);
+    executionModal.addEventListener('click', (e) => { if(e.target === executionModal) closeExecModal(); });
+
+    document.getElementById('rir-modal-content').innerHTML = rirModalContent;
+    const rirModal = document.getElementById('rirModal');
+    const openRirModalBtn = document.getElementById('openRirModal');
+    const closeRirModalBtn = document.getElementById('closeRirModal');
+    function openRirModal() { rirModal.classList.remove('hidden'); setTimeout(() => { rirModal.classList.remove('opacity-0'); rirModal.querySelector('div').classList.remove('scale-95'); }, 10); }
+    function closeRirModal() { rirModal.classList.add('opacity-0'); rirModal.querySelector('div').classList.add('scale-95'); setTimeout(() => rirModal.classList.add('hidden'), 300); }
+    openRirModalBtn.addEventListener('click', openRirModal);
+    closeRirModalBtn.addEventListener('click', closeRirModal);
+    rirModal.addEventListener('click', (e) => { if (e.target === rirModal) closeRirModal(); });
+    
+    const rirSlider = document.getElementById('rirSlider');
+    const rirData = {'4':{d:"Fácil",c:'bg-green-500'},'3':{d:"Moderado",c:'bg-yellow-500'},'2':{d:"Desafiador",c:'bg-orange-500'},'1':{d:"Muito alto",c:'bg-red-500'},'0':{d:"Falha muscular",c:'bg-red-700'}};
+    function updateSimulator(rir) {
+        const rirKey = String(rir), repsDone = 10 - rir;
+        document.getElementById('rirValue').textContent = `RIR ${rirKey}`;
+        document.getElementById('rirDescription').textContent = rirData[rirKey].d;
+        document.getElementById('repsDone').textContent = repsDone;
+        document.getElementById('repContainer').querySelectorAll('.rep-bar').forEach((bar, i) => { bar.className = `rep-bar h-6 w-full rounded ${i < repsDone ? rirData[rirKey].c : 'bg-gray-300'}`; });
+    }
+    rirSlider.addEventListener('input', (e) => updateSimulator(parseInt(e.target.value)));
+    let repContainer = document.getElementById('repContainer');
+    document.getElementById('repsTotal').textContent = 10;
+    for (let i = 0; i < 10; i++) { repContainer.appendChild(document.createElement('div')).classList.add('rep-bar', 'h-6', 'w-full', 'rounded'); }
+    updateSimulator(parseInt(rirSlider.value));
+
+    const strategyBtns = document.querySelectorAll('.strategy-btn');
+    const strategyTitle = document.getElementById('strategy-title');
+    const strategyDescription = document.getElementById('strategy-description');
+    const interferenceLevel = document.getElementById('interference-level');
+    const interferenceBar = document.getElementById('interference-bar');
+    const strategySuggestion = document.getElementById('strategy-suggestion');
+    
+    strategyBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            strategyBtns.forEach(b => b.classList.remove('active-strategy'));
+            btn.classList.add('active-strategy');
+            const sData = concurrentStrategies[btn.dataset.strategy];
+            if (sData) {
+                strategyTitle.textContent = sData.title;
+                strategyDescription.innerHTML = sData.description;
+                interferenceLevel.textContent = sData.interference.level;
+                interferenceBar.style.width = sData.interference.width;
+                interferenceBar.className = 'h-4 rounded-full ' + sData.interference.color;
+                strategySuggestion.innerHTML = `<div class="mt-4 bg-gray-100 p-3 rounded-lg text-sm">${sData.suggestion}</div>`;
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>
